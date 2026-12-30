@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TikTokFast Toolkit</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 344px;
+      margin: 0;
+      padding: 16px;
+      background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.16), transparent 55%),
+                  radial-gradient(circle at top left, rgba(79, 70, 229, 0.18), transparent 55%),
+                  #070910;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 6px 18px rgba(6,182,212,0.28); }
+    .brand h1 { font-size: 16px; margin: 0; font-weight: 900; letter-spacing: -0.02em; }
+    .brand h1 span { color: #22d3ee; }
+    .ver { font-size: 10px; font-weight: 800; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.08); }
+    .status {
+      display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 11.5px; font-weight: 700; color: #6ee7b7; margin-bottom: 10px;
+    }
+    .status.idle { background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.28); color: #a5b4fc; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+    .input-wrap { margin-bottom: 10px; }
+    .input-wrap input {
+      width: 100%; border-radius: 11px; border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05); color: #fff; padding: 9px 11px; font-size: 12px;
+      outline: none;
+    }
+    .input-wrap input:focus { border-color: #22d3ee; }
+    .primary {
+      width: 100%; border: 0; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800;
+      color: #fff; cursor: pointer; background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+      box-shadow: 0 10px 24px rgba(6, 182, 212, 0.3); transition: filter 150ms ease, transform 150ms ease;
+    }
+    .primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; }
+    .tile {
+      border: 1px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.04); color: #e2e8f0;
+      border-radius: 11px; padding: 9px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; text-align: start; transition: all 140ms ease;
+    }
+    .tile:hover { background: rgba(99, 102, 241, 0.2); border-color: rgba(34, 211, 238, 0.45); color: #fff; }
+    .settings {
+      margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 8px; font-size: 11px; color: #94a3b8;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: #cbd5e1; }
+    .row select {
+      background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700;
+    }
+    .foot { margin-top: 8px; display: flex; justify-content: space-between; font-size: 10px; color: #64748b; }
+    .foot a { color: #22d3ee; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="TikTokFast" />
+      <h1>TikTok<span>Fast</span></h1>
+    </div>
+    <span class="ver">v2.0 FREE</span>
+  </div>
+
+  <div id="statusBox" class="status idle">
+    <span class="dot"></span>
+    <span id="statusText">Open any TikTok video or paste a link below</span>
+  </div>
+
+  <div class="input-wrap">
+    <input id="urlInput" type="text" placeholder="https://www.tiktok.com/@creator/video/..." />
+  </div>
+
+  <button id="primaryBtn" class="primary" type="button">⚡ Download HD Video (No Watermark)</button>
+
+  <div class="grid">
+    <button class="tile" data-route="/mp3-downloader" type="button">🎵 MP3 Audio</button>
+    <button class="tile" data-route="/ai-transcript" type="button">🧠 AI Hook &amp; SRT</button>
+    <button class="tile" data-route="/story-downloader" type="button">📖 Story Saver</button>
+    <button class="tile" data-route="/slideshow-downloader" type="button">🖼️ Slideshow ZIP</button>
+    <button class="tile" data-route="/analytics" type="button">📊 Creator Analytics</button>
+    <button class="tile" data-route="/studio" type="button">🎬 Video Studio</button>
+    <button class="tile" data-route="/tiktok-hashtag-generator" type="button">#️⃣ AI Hashtags</button>
+    <button class="tile" data-route="/tiktok-font-generator" type="button">✨ Font &amp; Bio</button>
+  </div>
+
+  <div class="settings">
+    <div class="row">
+      <label>
+        <input id="autoPromptToggle" type="checkbox" checked />
+        <span>Auto-prompt on TikTok videos</span>
+      </label>
+      <select id="langSelect" aria-label="Language">
+        <option value="auto">Auto</option>
+        <option value="en">EN</option>
+        <option value="ar">العربية</option>
+        <option value="fr">FR</option>
+        <option value="es">ES</option>
+        <option value="pt">PT</option>
+        <option value="id">ID</option>
+        <option value="vi">VI</option>
+        <option value="tr">TR</option>
+      </select>
+    </div>
+    <div class="foot">
+      <span>Zero Pop-ups • Cloudflare Edge</span>
+      <a id="homeLink" href="https://tiktokfast.com" target="_blank" rel="noopener">tiktokfast.com ↗</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
