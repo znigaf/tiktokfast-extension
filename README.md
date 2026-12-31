@@ -1,4 +1,4 @@
-# ⚡ TikTokFast — Official Open-Source Browser Extension (v2.0.0)
+# ⚡ TikTokFast — Official Open-Source Browser Extension (v2.1.0)
 
 <p align="center">
   <a href="https://tiktokfast.com">
@@ -37,7 +37,7 @@
 
 ## ✨ Why TikTokFast?
 
-Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download buttons, compressed low-bitrate video, and broken APIs. **[TikTokFast](https://tiktokfast.com)** runs on **Cloudflare Edge (300+ global PoPs)** with a **4-engine automatic failover mesh** and **Cloudflare Workers AI** — completely free with zero pop-ups and no account required.
+Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download buttons, compressed low-bitrate video, and broken APIs. **[TikTokFast](https://tiktokfast.com)** runs on **Cloudflare Edge (300+ global PoPs)** with a **8-engine automatic failover mesh** and **Cloudflare Workers AI** — completely free with zero pop-ups and no account required.
 
 ### 🚀 Extension v2.0.0 Features
 - **Smart Video &amp; For You Feed Detector:** Isolated Shadow DOM companion card automatically detects the exact video you're watching (even while scrolling the For You feed!) and pops a clean 1-click prompt (**Download HD / MP3 / AI Transcript / Studio**).
@@ -54,7 +54,7 @@ Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download bu
 | Tool | Direct Link | What It Does |
 | :--- | :--- | :--- |
 | **HD &amp; 4K Video Downloader** | [tiktokfast.com](https://tiktokfast.com) | True source bitrate MP4 without watermark (`1080p`/`4K`) |
-| **TikTok to MP4 Converter** | [tiktokfast.com/tiktok-to-mp4](https://tiktokfast.com/tiktok-to-mp4) | Clean MP4 conversion with 4-engine auto-failover |
+| **TikTok to MP4 Converter** | [tiktokfast.com/tiktok-to-mp4](https://tiktokfast.com/tiktok-to-mp4) | Clean MP4 conversion with 8-engine auto-failover |
 | **Watermark Remover** | [tiktokfast.com/tiktok-watermark-remover](https://tiktokfast.com/tiktok-watermark-remover) | Original stream extraction with zero blur or cropping |
 | **Douyin Video Downloader** | [tiktokfast.com/douyin-downloader](https://tiktokfast.com/douyin-downloader) | Download Chinese Douyin (抖音) videos in original HD |
 | **TikTok Safe Zone Checker** | [tiktokfast.com/tiktok-safe-zone](https://tiktokfast.com/tiktok-safe-zone) | Live 9:16 overlay preview + 1080×1920 transparent PNG export |
@@ -64,6 +64,10 @@ Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download bu
 | **AI Transcript, SRT &amp; Viral Hook** | [tiktokfast.com/ai-transcript](https://tiktokfast.com/ai-transcript) | Whisper Large v3 Turbo + Llama 3.3 70B script &amp; hook analysis |
 | **Creator Analytics &amp; VS Spy** | [tiktokfast.com/analytics](https://tiktokfast.com/analytics) | Engagement rate, live follower count, RPM &amp; sponsorship estimator |
 | **Slideshow-to-Video &amp; Ringtone Studio** | [tiktokfast.com/studio](https://tiktokfast.com/studio) | 100% client-side Ken Burns video renderer &amp; WAV ringtone trimmer |
+| **TikTok PFP Downloader (Full-Size HD)** | [tiktokfast.com/tiktok-pfp-downloader](https://tiktokfast.com/tiktok-pfp-downloader) | View & download any public TikTok profile picture in full HD anonymously |
+| **TikTok Shadowban Checker (5 Signals)** | [tiktokfast.com/tiktok-shadowban-checker](https://tiktokfast.com/tiktok-shadowban-checker) | Audit account health (0–100 score) & fix 200-view throttling |
+| **TikTok Engagement Rate Calculator** | [tiktokfast.com/tiktok-engagement-calculator](https://tiktokfast.com/tiktok-engagement-calculator) | Auto @username & manual ER by views/followers + 2026 benchmarks |
+| **AI TikTok Caption & 3s Hook Generator** | [tiktokfast.com/tiktok-caption-generator](https://tiktokfast.com/tiktok-caption-generator) | Free Llama 3.3 AI SEO captions, 3-second spoken hooks & hashtags in 8 languages |
 | **AI Hashtag, Font, Bio &amp; Giveaway Picker** | [tiktokfast.com/tiktok-hashtag-generator](https://tiktokfast.com/tiktok-hashtag-generator) | 3-tier FYP hashtags, 20+ Unicode fonts, 80-char AI bios &amp; fair comment picker |
 
 ---
