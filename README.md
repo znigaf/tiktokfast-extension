@@ -7,14 +7,31 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/tiktokfast-%E2%80%94-tiktok-hd-do/elhoennjgcffnfpofdclkmdibcbackcj">
+    <img src="https://img.shields.io/badge/Google_Chrome-Install_Official_Extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from Google Chrome Web Store" />
+  </a>
+  &nbsp;
+  <a href="https://microsoftedge.microsoft.com/addons/detail/tiktokfast-%E2%80%94-tiktok-hd-do/pgoaecfjblgoebccdmnohnmeaijnmbmc">
+    <img src="https://img.shields.io/badge/Microsoft_Edge-Install_Official_Add--on-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Install from Microsoft Edge Add-ons" />
+  </a>
+</p>
+
+<p align="center">
   <strong>100% Free, Zero Pop-ups, Edge-Speed TikTok Media &amp; AI Creator Toolkit</strong><br/>
-  Built for <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong>, <strong>Firefox</strong>, <strong>Opera</strong>, <strong>Brave</strong>, and <strong>Arc</strong>.<br/><br/>
+  Officially published on <strong>Google Chrome Web Store</strong> &amp; <strong>Microsoft Edge Add-ons</strong> — also compatible with <strong>Brave</strong>, <strong>Arc</strong>, <strong>Firefox</strong>, and <strong>Opera</strong>.<br/><br/>
   <a href="https://tiktokfast.com"><strong>🌐 Launch Web App (tiktokfast.com)</strong></a> •
   <a href="https://tiktokfast.com/ai-transcript"><strong>🧠 AI Transcript &amp; Viral Hook</strong></a> •
   <a href="https://tiktokfast.com/analytics"><strong>📊 Creator Analytics</strong></a> •
   <a href="https://tiktokfast.com/studio"><strong>🎬 Slideshow Studio</strong></a> •
-  <a href="https://tiktokfast.com/extensions"><strong>🧩 Downloads &amp; iOS Shortcut</strong></a>
+  <a href="https://tiktokfast.com/extensions"><strong>🧩 Store Links &amp; iOS Shortcut</strong></a>
 </p>
+
+---
+
+## ⚡ 1-Click Official Store Installation
+
+- **Google Chrome / Brave / Arc:** [Install TikTokFast from Chrome Web Store ↗](https://chromewebstore.google.com/detail/tiktokfast-%E2%80%94-tiktok-hd-do/elhoennjgcffnfpofdclkmdibcbackcj)
+- **Microsoft Edge:** [Install TikTokFast from Microsoft Edge Add-ons ↗](https://microsoftedge.microsoft.com/addons/detail/tiktokfast-%E2%80%94-tiktok-hd-do/pgoaecfjblgoebccdmnohnmeaijnmbmc)
 
 ---
 
@@ -39,6 +56,8 @@ Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download bu
 | **HD &amp; 4K Video Downloader** | [tiktokfast.com](https://tiktokfast.com) | True source bitrate MP4 without watermark (`1080p`/`4K`) |
 | **TikTok to MP4 Converter** | [tiktokfast.com/tiktok-to-mp4](https://tiktokfast.com/tiktok-to-mp4) | Clean MP4 conversion with 4-engine auto-failover |
 | **Watermark Remover** | [tiktokfast.com/tiktok-watermark-remover](https://tiktokfast.com/tiktok-watermark-remover) | Original stream extraction with zero blur or cropping |
+| **Douyin Video Downloader** | [tiktokfast.com/douyin-downloader](https://tiktokfast.com/douyin-downloader) | Download Chinese Douyin (抖音) videos in original HD |
+| **TikTok Safe Zone Checker** | [tiktokfast.com/tiktok-safe-zone](https://tiktokfast.com/tiktok-safe-zone) | Live 9:16 overlay preview + 1080×1920 transparent PNG export |
 | **Anonymous Story Viewer &amp; Saver** | [tiktokfast.com/tiktok-story-viewer](https://tiktokfast.com/tiktok-story-viewer) | Watch &amp; save 24h TikTok Stories anonymously |
 | **Photo Slideshow Downloader (ZIP)** | [tiktokfast.com/slideshow-downloader](https://tiktokfast.com/slideshow-downloader) | Save every carousel slide in full resolution or 1-click ZIP |
 | **MP3 Audio &amp; Sound Extractor** | [tiktokfast.com/mp3-downloader](https://tiktokfast.com/mp3-downloader) | Extract crisp original-bitrate MP3 tracks |
@@ -49,8 +68,9 @@ Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download bu
 
 ---
 
-## 📦 Manual Installation (Chrome / Edge / Brave / Opera / Arc)
+## 📦 Manual Developer Installation (Unpacked ZIP)
 
+Prefer loading from source?
 1. Download **`tiktokfast-chrome-edge-v2.0.0.zip`** from the [Releases](https://github.com/znigaf/tiktokfast-extension/releases) page (or clone this repo).
 2. Unzip the archive (or use the `extension/` folder directly).
 3. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
@@ -59,7 +79,7 @@ Legacy TikTok downloaders are plagued by aggressive pop-up ads, fake download bu
 6. Visit `https://www.tiktok.com` — click any video and enjoy instant 1-click HD downloads &amp; AI tools!
 
 ### 🦊 Firefox Installation
-Download **`tiktokfast-firefox-v2.0.0.zip`** from [Releases](https://github.com/znigaf/tiktokfast-extension/releases) or install via [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/tiktokfast-hd-downloader-ai/).
+Download **`tiktokfast-firefox-v2.0.0.zip`** from [Releases](https://github.com/znigaf/tiktokfast-extension/releases) while our official Firefox Add-ons (AMO) listing completes moderation.
 
 ---
 
