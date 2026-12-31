@@ -1,4 +1,4 @@
-// TikTokFast Browser Extension v2.0.0 — Background Service Worker (Chrome / Edge / Brave / Firefox)
+// TikTokFast Browser Extension v2.1.0 — Background Service Worker (Chrome / Edge / Brave / Firefox / Opera)
 const API = typeof browser !== "undefined" ? browser : chrome;
 const BASE_URL = "https://tiktokfast.com";
 
@@ -18,11 +18,20 @@ function buildTargetUrl(route, query, preferredLang) {
   return `${BASE_URL}${path}${query || ""}`;
 }
 
+function isSpecificVideoUrl(rawUrl) {
+  if (!rawUrl) return false;
+  return (
+    /\/(video|photo|story|v)\/\d+/i.test(rawUrl) ||
+    /\/t\/[a-zA-Z0-9_-]+/i.test(rawUrl) ||
+    /(vm|vt)\.tiktok\.com\/.+/i.test(rawUrl)
+  );
+}
+
 function detectTikTokContext(rawUrl) {
   if (!rawUrl || !rawUrl.includes("tiktok.com")) return { kind: "none" };
   try {
     const u = new URL(rawUrl);
-    if (/\/(video|photo)\/\d+/.test(u.pathname) || /\/t\//.test(u.pathname)) {
+    if (isSpecificVideoUrl(rawUrl)) {
       return { kind: "video", url: rawUrl };
     }
     const profileMatch = u.pathname.match(/^\/@([a-zA-Z0-9._-]+)\/?$/);
@@ -99,18 +108,39 @@ API.runtime.onStartup?.addListener(() => {
   registerContextMenus();
 });
 
+function openRouteForTab(route, rawLink, tabId) {
+  API.storage?.local?.get(["lang"], (cfg) => {
+    const lang = cfg?.lang || "auto";
+    if (isSpecificVideoUrl(rawLink)) {
+      const qs = `?url=${encodeURIComponent(rawLink)}`;
+      API.tabs.create({ url: buildTargetUrl(route, qs, lang) });
+      return;
+    }
+
+    // If user right-clicked on the For You feed, ask content.js for the exact active video URL first
+    if (tabId) {
+      try {
+        API.tabs.sendMessage(tabId, { type: "GET_ACTIVE_TIKTOK" }, (resp) => {
+          const detectedUrl = !API.runtime.lastError && resp?.kind === "video" ? resp.url : "";
+          const qs = detectedUrl ? `?url=${encodeURIComponent(detectedUrl)}` : "";
+          API.tabs.create({ url: buildTargetUrl(route, qs, lang) });
+        });
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+    API.tabs.create({ url: buildTargetUrl(route, "", lang) });
+  });
+}
+
 API.contextMenus?.onClicked.addListener((info, tab) => {
   const targetLink = info.linkUrl || info.pageUrl || tab?.url || "";
   if (!targetLink) return;
-
-  API.storage?.local?.get(["lang"], (cfg) => {
-    const lang = cfg?.lang || "auto";
-    const qs = `?url=${encodeURIComponent(targetLink)}`;
-    let route = "/";
-    if (info.menuItemId === "tf-download-mp3") route = "/mp3-downloader";
-    else if (info.menuItemId === "tf-ai-transcript") route = "/ai-transcript";
-    API.tabs.create({ url: buildTargetUrl(route, qs, lang) });
-  });
+  let route = "/";
+  if (info.menuItemId === "tf-download-mp3") route = "/mp3-downloader";
+  else if (info.menuItemId === "tf-ai-transcript") route = "/ai-transcript";
+  openRouteForTab(route, targetLink, tab?.id);
 });
 
 API.tabs?.onUpdated.addListener((tabId, changeInfo, tab) => {
@@ -126,7 +156,62 @@ API.tabs?.onActivated.addListener(({ tabId }) => {
   });
 });
 
-API.runtime.onMessage.addListener((msg, sender) => {
+async function handleDirectExtract(url, format) {
+  const resp = await fetch(`${BASE_URL}/api/v1/extract`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      url,
+      hd: true,
+      mode: format === "mp3" ? "audio" : "auto",
+    }),
+  });
+  const json = await resp.json().catch(() => ({}));
+  if (!resp.ok || !json?.ok || !json?.data) {
+    throw new Error(json?.error || `Extraction failed (${resp.status})`);
+  }
+
+  const data = json.data;
+  const author = (data.author?.uniqueId || "tiktok").replace(/[^a-zA-Z0-9._-]/g, "");
+  const id = String(data.id || Date.now());
+  const baseName = `tiktokfast-${author}-${id}`;
+
+  // Multi-photo slideshows are best opened on the web app for 1-click ZIP gallery
+  if (format !== "mp3" && Array.isArray(data.images) && data.images.length > 0 && !data.video?.noWatermarkUrl) {
+    return { ok: true, isSlideshow: true, id, author };
+  }
+
+  let mediaUrl = "";
+  let ext = "mp4";
+  let filename = `${baseName}-hd`;
+
+  if (format === "mp3") {
+    mediaUrl = data.music?.url || "";
+    ext = "mp3";
+    filename = `${baseName}-audio`;
+  } else {
+    mediaUrl = data.video?.hdNoWatermarkUrl || data.video?.noWatermarkUrl || "";
+    ext = "mp4";
+    filename = data.video?.hdNoWatermarkUrl ? `${baseName}-hd` : `${baseName}-clean`;
+  }
+
+  if (!mediaUrl) {
+    throw new Error("No direct media stream found for this post.");
+  }
+
+  const params = new URLSearchParams({ url: mediaUrl, filename, ext });
+  return {
+    ok: true,
+    isSlideshow: false,
+    streamUrl: `${BASE_URL}/api/v1/stream?${params.toString()}`,
+    filename: `${filename}.${ext}`,
+    id,
+    author,
+    title: data.title || "",
+  };
+}
+
+API.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg?.type === "TIKTOK_CONTEXT_UPDATE" && sender?.tab?.id) {
     const tabId = sender.tab.id;
     if (msg.kind === "video") {
@@ -136,5 +221,20 @@ API.runtime.onMessage.addListener((msg, sender) => {
       API.action.setBadgeText({ tabId, text: "PRO" });
       API.action.setBadgeBackgroundColor({ tabId, color: "#6366f1" });
     }
+    return false;
   }
+
+  if (msg?.type === "DIRECT_EXTRACT" && msg.url) {
+    handleDirectExtract(msg.url, msg.format || "hd")
+      .then((res) => sendResponse(res))
+      .catch((err) =>
+        sendResponse({
+          ok: false,
+          error: err instanceof Error ? err.message : "Extraction failed",
+        })
+      );
+    return true; // keep async message channel open
+  }
+
+  return false;
 });
